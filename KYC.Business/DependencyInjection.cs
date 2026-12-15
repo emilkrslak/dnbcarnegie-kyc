@@ -17,9 +17,10 @@ public static class DependencyInjection
         {
             client.BaseAddress = new Uri(integrationUrl);
         })
+        // Try 4 four times, 10s for each call and 90s total. If no Retry-After jitter exponentially from 1s
         .AddResilienceHandler("Integration-Api", configure =>
         {
-            configure.AddTimeout(TimeSpan.FromSeconds(90)); // 3x GETs + some buffer
+            configure.AddTimeout(TimeSpan.FromSeconds(90));
 
             configure.AddRetry(new HttpRetryStrategyOptions
             {

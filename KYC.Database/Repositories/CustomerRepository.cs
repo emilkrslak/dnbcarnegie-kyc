@@ -1,10 +1,11 @@
 ﻿using KYC.Database.Entities;
 using KYC.Database.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace KYC.Database.Repositories;
 
-public class CustomerRepository(ApplicationDbContext context) : ICustomerRepository
+public class CustomerRepository(ApplicationDbContext context, ILogger<CustomerRepository> logger) : ICustomerRepository
 {
     public Task<Customer?> GetCustomerAsync(string ssn, CancellationToken cancellationToken)
     {
@@ -30,10 +31,11 @@ public class CustomerRepository(ApplicationDbContext context) : ICustomerReposit
             var existing = await GetCustomerAsync(customer.Ssn, cancellationToken);
             if (existing is null)
             {
-                // Moment 22
+                // Failed for other reason than duplicate
                 throw;
             }
 
+            logger.LogInformation("Customer was already stored by a concurrent request");
             return existing;
         }
     }

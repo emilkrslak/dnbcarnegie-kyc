@@ -1,8 +1,9 @@
 ﻿using KYC.Common.Dto;
+using KYC.Common.Results;
 
 namespace KYC.Business.Interfaces;
 
 public interface ICustomerService
 {
-    Task<CustomerDto?> GetCustomer(string ssn, CancellationToken cancellationToken);
+    Task<Result<CustomerDto>> GetCustomer(string ssn, CancellationToken cancellationToken);
 }
