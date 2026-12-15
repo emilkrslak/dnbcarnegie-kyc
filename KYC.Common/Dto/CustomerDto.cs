@@ -16,10 +16,13 @@ public class CustomerDto
     [JsonPropertyName("address")]
     public string Address { get; set; } = string.Empty;
 
+    // Instructions allows phone_number and email to be undefined instead of null
     [JsonPropertyName("phone_number")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? PhoneNumber { get; set; }
 
     [JsonPropertyName("email")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Email { get; set; }
 
     [JsonPropertyName("tax_country")]
