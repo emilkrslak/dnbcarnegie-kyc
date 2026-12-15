@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="KYC.Api/KYC.Api.csproj" />
+  <Project Path="KYC.Business/KYC.Business.csproj" />
+  <Project Path="KYC.Common/KYC.Common.csproj" />
+  <Project Path="KYC.Database/KYC.Database.csproj" />
+  <Project Path="KYC.Test/KYC.Test.csproj" />
+</Solution>
