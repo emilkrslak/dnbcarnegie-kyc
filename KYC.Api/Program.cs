@@ -32,7 +32,11 @@ try
         });
     }));
 
-    app.UseSerilogRequestLogging();
+    // Prevent logging of customer SSN endpoints
+    app.UseSerilogRequestLogging(options =>
+    {
+        options.MessageTemplate = "HTTP {RequestMethod} responded {StatusCode} in {Elapsed:0.0000} ms";
+    });
 
     if (app.Environment.IsDevelopment())
     {

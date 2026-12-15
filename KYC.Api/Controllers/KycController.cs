@@ -8,6 +8,7 @@ namespace KYC.Api.Controllers;
 
 [Route("kyc-data")]
 [ApiController]
+[ProducesErrorResponseType(typeof(void))]
 public class KycController(ICustomerService customerService) : ControllerBase
 {
     [HttpGet("{ssn}")]
