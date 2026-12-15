@@ -4,17 +4,14 @@ using Microsoft.EntityFrameworkCore;
 using Serilog;
 
 Log.Logger = new LoggerConfiguration()
-    .MinimumLevel.Information()
-    .Enrich.FromLogContext()
     .WriteTo.Console()
-    .WriteTo.File("logs/log-.txt", rollingInterval: RollingInterval.Day, retainedFileCountLimit: 7)
-    .CreateLogger();
+    .CreateBootstrapLogger();
 
 try
 {
     var builder = WebApplication.CreateBuilder(args);
 
-    builder.Services.AddSerilog();
+    builder.Services.AddSerilog(config => config.ReadFrom.Configuration(builder.Configuration));
 
     builder.Services.AddDatabase(builder.Configuration);
     builder.Services.AddServices(builder.Configuration);
@@ -25,6 +22,7 @@ try
 
     var app = builder.Build();
 
+    // General handler for unexpected errors
     app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
     {
         context.Response.StatusCode = StatusCodes.Status500InternalServerError;
